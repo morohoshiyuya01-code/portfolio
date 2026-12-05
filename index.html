@@ -1546,7 +1546,7 @@ const projects = [
       {label:"Theme",  text:"Claudeとの対話で自身のポートフォリオサイトを構築。あくまで知見を持つアシスタントとして利用。"},
       {label:"Output", text:"ジェネレーティブ背景の生成ロジック、配色・フォント・レイアウトを含む全体のビジュアル設計、フィルター切り替えやスクロール時のモーション演出まで、コンセプトと仕様を自身で構築。バイブコーディング後の修正や見え方の調整についても自身で行った。"},
     ],
-    tags:["#AI","UIUX","#VibeCoding","#WebDesign"],
+    tags:["#AI","#UIUX","#VibeCoding","#WebDesign"],
     tools: ["Claude"]
   },
     {
@@ -1563,7 +1563,7 @@ const projects = [
       {label:"Theme",  text:"自社でのコンテンツ展示会、そのあしらいとして横長のロゴ壁面に投影した長尺ループ映像。"},
       {label:"Output", text:"Claudeで21種のデザインと出力コードを構築し、TouchDesignerでモーフィングを含むループ映像を生成、投影した。"},
     ],
-    tags:["#Projection2", "#Installation", "#VibeCoding"],
+    tags:["#Projection", "#Installation", "#VibeCoding"],
     tools: ["Claude", "ChatGPT", "Seedance", "Veo", "Suno"],
     hidden:false
     }, 
@@ -2152,8 +2152,7 @@ function syncRoleWrapHeight(wrapEl) {
   const v = wrapEl.querySelector('.mi-v');
   const line = wrapEl.querySelector('.mi-role-line');
   if(!v || !line) return;
-  /* 折り返し後の実際の高さを計測し、CLIENT欄などとの重なりを防ぐ余白を確保する。
-     .mi-v の `top:100%` は padding を含むボックス基準のため、padding-bottom を
+  /* 折り返し後の実際の高さを計測し、SCENE欄などとの重なりを防ぐ余白を確保する。     .mi-v の `top:100%` は padding を含むボックス基準のため、padding-bottom を
      増やすとテキストの開始位置も同時に下がり、隙間が縮まらない（自己参照）。
      ここで line 要素の実際の下端（padding に依存しない固定値）へ top を明示指定し直し、
      padding-bottom が正しく後続要素との余白として機能するようにする。 */
@@ -2409,9 +2408,13 @@ if(mediaItems.length === 0) {
       const secLive = mInfo.querySelector('.mi-sec-live');
       if(secLive) secLive.innerHTML = renderSecs(cap?.sections || []);
       const roleEl   = mInfo.querySelector('.mi-cap-role');
-      const clientEl = mInfo.querySelector('.mi-cap-client');
+           const sceneEl  = mInfo.querySelector('.mi-cap-scene');
       if(roleEl)   roleEl.textContent   = cap?.role   ?? p.role   ?? '';
-      if(clientEl) clientEl.textContent = cap?.client ?? p.client ?? '';
+      if(sceneEl) {
+        const sceneVal = cap?.SCENE ?? p.SCENE ?? '';
+        sceneEl.textContent = sceneVal;
+        sceneEl.closest('.mi-scene-block').style.display = sceneVal ? '' : 'none';
+      }
       syncRoleWrapHeight(mInfo.querySelector('.mi-role-wrap'));
     } else if(captionEl) {
       let capHTML = '';
@@ -2468,13 +2471,15 @@ if(mediaItems.length === 0) {
   </div>
 </div>
     <hr class="mi-divider">
-    <div class="mi-meta">
-      <div class="mi-row">
-        <span class="mi-k">Client</span>
-        <span class="mi-v mi-cap-client">${p.client}</span>
+       <div class="mi-scene-block"${p.SCENE ? '' : ' style="display:none"'}>
+      <div class="mi-meta">
+        <div class="mi-row">
+          <span class="mi-k">Scene</span>
+          <span class="mi-v mi-cap-scene">${p.SCENE || ''}</span>
+        </div>
       </div>
+      <hr class="mi-divider">
     </div>
-    <hr class="mi-divider">
     <div class="mi-sec-live">${renderSecs(p.sections)}</div>
     <hr class="mi-divider">
     ${tagsH}`;
