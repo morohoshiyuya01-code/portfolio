@@ -506,7 +506,7 @@ footer {
 .mbar {
   flex-shrink: 0;
   display: flex; align-items: center;
-  height: 46px; padding: 0 clamp(14px,2.5vw,28px); gap: 6px;
+  height: var(--hh); padding: 0 clamp(14px,2.5vw,28px); gap: 6px;
   border-bottom: 1px solid rgba(255,255,255,0.08);
   /* same as page header */
   background: rgba(30,40,46,0.70);
@@ -1132,6 +1132,102 @@ footer {
   /* works back btn */
   .works-back { margin-bottom: 8px; }
   .works-big { font-size: clamp(42px, 12vw, 70px); }
+}
+
+/* ══════════════════════════════════════════════
+   MODAL D1 — ガラス一枚（PC表示）
+   ══════════════════════════════════════════════ */
+.mi-head { display: none; }
+
+@media (min-width: 901px) {
+  :root { --d1-right: 16px; }   /* 右カードと画面右端の余白 */
+
+  #modal { background: transparent; }
+  #modal-sheet {
+    left: 0; border-left: none;
+    background: rgba(255,255,255,0.12);
+    transform: none;
+  }
+  .mbar { padding: 0 var(--d1-right) 0 var(--hpad); border-bottom: none; }
+  #modal-sheet:has(.mi-head) .m-topper { display: none; }
+
+  .m-scroll { min-height: 0; overflow: hidden; }
+  .mbody {
+    height: 100%;
+    grid-template-columns: minmax(0,1fr) clamp(280px,28vw,340px);
+    grid-template-rows: minmax(0,1fr);
+    align-items: stretch;
+    gap: 22px;
+    padding: 22px var(--d1-right) 22px var(--hpad);
+  }
+
+  /* 作品 */
+  .m-media {
+    min-width: 0; min-height: 0; justify-content: center; gap: 14px;
+    background: transparent; border-right: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .mslider {
+    width: min(100%, calc((100svh - var(--hh) - 58px - var(--thumb-h, 43px)) * 16 / 9));
+    max-height: none; background: transparent;
+  }
+  .mslider-item, .mslider-item .vid-wrap, .mslider-item .vid-wrap video { background: transparent; }
+  .mslider-item img { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.38)); }
+  .mcaption { background: transparent; }
+
+  /* サムネイル */
+  .mthumb-wrap {
+    width: 100%; height: var(--thumb-h, 43px);
+    background: transparent; border-top: none; overflow: visible;
+  }
+  .mthumb-wrap.is-single, .mthumb-grad, .mscrollbar { display: none; }
+  .mthumb-strip {
+    display: grid; grid-template-columns: repeat(var(--cols, 9), minmax(0,76px));
+    justify-content: center; align-content: center;
+    gap: 7px; padding: 0; overflow: visible;
+  }
+  .mthumb-item { width: 100%; border-radius: 5px; background: rgba(0,0,0,0.25); }
+  .mthumb-item.on { box-shadow: none; outline: 2px solid rgba(255,255,255,0.90); outline-offset: 1px; }
+
+  /* 右カード */
+  .m-info {
+    position: static; min-height: 0; overflow-y: auto; padding: 22px;
+    background: rgba(30,40,46,0.40);
+    border: 1px solid rgba(255,255,255,0.26); border-radius: 14px;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent;
+  }
+  #modal-sheet .m-info, #modal-sheet .m-info * { text-shadow: 0 1px 4px rgba(0,0,0,0.20); }
+  .mi-head { display: block; margin-bottom: 20px; }
+  .mi-head-ttl { font-size: 24px; font-weight: var(--fw-bk); letter-spacing: -0.01em; line-height: 1.15; color: #fff; word-break: break-word; }
+  .mi-head-sub { font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin: 5px 0 10px; }
+  .mi-head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .mi-head-date { font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.1em; color: rgba(255,255,255,0.70); margin-right: 5px; }
+  .m-info .mi-k, .m-info .mi-v, .m-info .mi-sec-k, .m-info .mi-sec-v,
+  .m-info .mi-tag, .m-info .mi-cap-label, .m-info .mi-cap-date, .m-info .mi-cap-text { color: #fff; }
+  .m-info .mi-divider { border-top: none; margin: 11px 0; }
+  .mi-role-line { background: rgba(255,255,255,0.25); }
+  .mi-role-line-fill, .mi-role-dot { background: #fff; }
+  .mi-role-dot { box-shadow: 0 0 0 3px rgba(255,255,255,0.20); }
+  .mi-role-line { margin-left: 4px; margin-right: 4px; }
+
+  /* ── 順番に表示：バー → 作品 → サムネ → カード → カード内 ── */
+  #modal.on .mbar        { animation: d1Fade 0.35s var(--ease) 0.04s backwards; }
+  #modal.on .mslider     { animation: d1Up   0.50s var(--ease) 0.14s backwards; }
+  #modal.on .mthumb-item { animation: d1Up   0.36s var(--ease) calc(0.32s + var(--i, 0) * 0.035s) backwards; }
+  #modal.on .m-info      { animation: d1Side 0.50s var(--ease) 0.42s backwards; }
+  #modal.on .m-info > *            { animation: d1Up 0.42s var(--ease) 0.58s backwards; }
+  #modal.on .m-info > :nth-child(2),
+  #modal.on .m-info > :nth-child(3) { animation-delay: 0.66s; }
+  #modal.on .m-info > :nth-child(4),
+  #modal.on .m-info > :nth-child(5) { animation-delay: 0.74s; }
+  #modal.on .m-info > :nth-child(n+6) { animation-delay: 0.82s; }
+}
+@keyframes d1Fade { from { opacity: 0; } }
+@keyframes d1Up   { from { opacity: 0; transform: translateY(12px); } }
+@keyframes d1Side { from { opacity: 0; transform: translateX(20px); } }
+@media (prefers-reduced-motion: reduce) {
+  #modal.on #modal-sheet * { animation: none !important; }
 }
 </style>
 </head>
@@ -2342,6 +2438,13 @@ if(mediaItems.length === 0) {
   });
   thumbWrap.appendChild(thumbStrip);
 
+  /* ── D1: サムネ点数に応じた列数・高さ（9点まで1列） ── */
+  const thumbCount = mediaItems.length;
+  const thumbRows  = thumbCount < 2 ? 0 : Math.ceil(thumbCount / 9);
+  mMedia.style.setProperty('--cols', Math.min(thumbCount, 9));
+  mMedia.style.setProperty('--thumb-h', thumbRows ? `${thumbRows * 43 + (thumbRows - 1) * 7}px` : '0px');
+  thumbWrap.classList.toggle('is-single', thumbCount < 2);
+  [...thumbStrip.children].forEach((t, i) => t.style.setProperty('--i', i));
  
 
   /* ── Custom overlay scrollbar ── */
@@ -2483,6 +2586,17 @@ if(mediaItems.length === 0) {
     <div class="mi-sec-live">${renderSecs(p.sections)}</div>
     <hr class="mi-divider">
     ${tagsH}`;
+
+  /* ── D1: 右カード上部の見出し（PC表示用） ── */
+  mInfo.insertAdjacentHTML('afterbegin', `<div class="mi-head">
+    <div class="mi-head-ttl">${p.title}</div>
+    <div class="mi-head-sub">${p.subtitle}</div>
+    <div class="mi-head-meta">
+      <span class="mi-head-date">${document.getElementById('m-date').textContent}</span>${toolBadges}
+    </div>
+  </div>`);
+  mScroll.scrollTop = 0;
+  mInfo.scrollTop = 0;
   syncRoleWrapHeight(mInfo.querySelector('.mi-role-wrap'));
 
   goToSlide(0);
@@ -2591,6 +2705,17 @@ document.getElementById('mclose').addEventListener('click', closeModal);
 modal.addEventListener('click', e => {
   if(!document.getElementById('modal-sheet').contains(e.target)) closeModal();
 });
+
+/* ── D1: 余白クリックで閉じる（PC表示のみ） ── */
+(function(){
+  const isBlank = el => el.matches('.m-scroll, .mbody, .m-media');
+  let startedOnBlank = false;
+  /* 作品をドラッグして余白で離した場合に閉じないよう、押し始めの位置も確認する */
+  modal.addEventListener('mousedown', e => { startedOnBlank = isBlank(e.target); });
+  modal.addEventListener('click', e => {
+    if(window.matchMedia('(min-width: 901px)').matches && startedOnBlank && isBlank(e.target)) closeModal();
+  });
+})();
 document.addEventListener('keydown', e => {
   if(e.key==='Escape') closeModal();
 });
