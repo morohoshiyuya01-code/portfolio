@@ -1199,11 +1199,12 @@ footer {
     scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent;
   }
   #modal-sheet .m-info, #modal-sheet .m-info * { text-shadow: 0 1px 4px rgba(0,0,0,0.20); }
-  .mi-head { display: block; margin-bottom: 20px; }
+  .mi-head { display: block; margin-bottom: 34px; }
   .mi-head-ttl { font-size: 24px; font-weight: var(--fw-bk); letter-spacing: -0.01em; line-height: 1.15; color: #fff; word-break: break-word; }
-  .mi-head-sub { font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin: 5px 0 10px; }
-  .mi-head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .mi-head-date { font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.1em; color: rgba(255,255,255,0.70); margin-right: 5px; }
+  .mi-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 5px 0 12px; }
+  .mi-head-sub { flex: 1; min-width: 0; font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+  .mi-head-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mi-head-date { flex-shrink: 0; white-space: nowrap; font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.1em; color: rgba(255,255,255,0.70); margin-right: -0.1em; }
   .m-info .mi-k, .m-info .mi-v, .m-info .mi-sec-k, .m-info .mi-sec-v,
   .m-info .mi-tag, .m-info .mi-cap-label, .m-info .mi-cap-date, .m-info .mi-cap-text { color: #fff; }
   .m-info .mi-divider { border-top: none; margin: 11px 0; }
@@ -2589,12 +2590,13 @@ if(mediaItems.length === 0) {
     ${tagsH}`;
 
   /* ── D1: 右カード上部の見出し（PC表示用） ── */
-  mInfo.insertAdjacentHTML('afterbegin', `<div class="mi-head">
+   mInfo.insertAdjacentHTML('afterbegin', `<div class="mi-head">
     <div class="mi-head-ttl">${p.title}</div>
-    <div class="mi-head-sub">${p.subtitle}</div>
-    <div class="mi-head-meta">
-      <span class="mi-head-date">${document.getElementById('m-date').textContent}</span>${toolBadges}
+    <div class="mi-head-row">
+      <div class="mi-head-sub">${p.subtitle}</div>
+      <span class="mi-head-date">${document.getElementById('m-date').textContent}</span>
     </div>
+    <div class="mi-head-tools">${toolBadges}</div>
   </div>`);
   mScroll.scrollTop = 0;
   mInfo.scrollTop = 0;
