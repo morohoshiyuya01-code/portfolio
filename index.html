@@ -1783,6 +1783,20 @@ function buildVideoPlayer(container, src, thumbSrc, opts) {
   const volTrack = vol.querySelector('.vol-track');
   video.volume = _initVol > 0 ? _initVol : 1; /* muted時も後でunmuteできるよう内部volumeは保持 */
 
+     /* 音量バーを「実際に映像が描画されている領域」の右下に合わせる（縦動画でも映像内に収まる） */
+  function layoutVol() {
+    const vw = video.videoWidth, vh = video.videoHeight;
+    const W  = wrap.clientWidth, H  = wrap.clientHeight;
+    if(!vw || !vh || !W || !H) return;
+    const s = Math.min(W / vw, H / vh);
+    vol.style.right  = ((W - vw * s) / 2 + 13) + 'px';
+    vol.style.bottom = ((H - vh * s) / 2 + 13) + 'px';
+  }
+  video.addEventListener('loadedmetadata', layoutVol);
+  if('ResizeObserver' in window) new ResizeObserver(layoutVol).observe(wrap);
+  else window.addEventListener('resize', layoutVol);
+  if(video.readyState >= 1) layoutVol();
+
   /* UI は必ずイベント経由で更新 — 直接操作しない */
   function syncUI() {
     const playing = !video.paused && !video.ended;
@@ -2345,8 +2359,7 @@ function openModal(id) {
   // 外部URLの場合（YouTube / Vimeo）
   if(entry.src && /^https?:\/\//.test(entry.src)) {
     let ytId = null, viId = null;
-    const ytMatch = entry.src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([A-Za-z0-9_-]{11})/);
-    const viMatch = entry.src.match(/vimeo\.com\/(\d+)/);
+const ytMatch = entry.src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);    const viMatch = entry.src.match(/vimeo\.com\/(\d+)/);
     if(ytMatch) ytId = ytMatch[1];
     if(viMatch) viId = viMatch[1];
     if(ytId || viId) {
