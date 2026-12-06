@@ -1231,6 +1231,68 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   #modal.on #modal-sheet * { animation: none !important; }
 }
+
+/* ══════════════════════════════════════════════
+   MODAL D1 — スマホ・タブレット（900px以下）
+   ══════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  #modal { background: transparent; }
+  #modal-sheet { background: rgba(255,255,255,0.12); border-left: none; transform: none; }
+  .mbar { border-bottom: none; }
+  .m-topper { display: none; }          /* 見出しは下のカード内へ */
+
+  .mbody { grid-template-columns: minmax(0,1fr); padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+  /* 作品 */
+  .m-media { background: transparent; border-right: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .mslider, .mslider-item, .mslider-item .vid-wrap, .mslider-item .vid-wrap video { background: transparent; }
+  .mslider-item img { filter: drop-shadow(0 6px 18px rgba(0,0,0,0.38)); }
+  .mcaption { background: transparent; }
+
+  /* サムネイル：1列の横スクロール */
+  .mthumb-wrap { height: auto; background: transparent; border-top: none; overflow: visible; padding: 12px 0 14px; }
+  .mthumb-wrap.is-single, .mthumb-grad, .mscrollbar { display: none; }
+  .mthumb-strip {
+    position: static; display: flex; flex-wrap: nowrap; gap: 7px;
+    padding: 2px 16px; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .mthumb-item { width: 76px; flex-shrink: 0; border-radius: 5px; background: rgba(0,0,0,0.25); }
+  .mthumb-item.on { box-shadow: none; outline: 2px solid rgba(255,255,255,0.90); outline-offset: 1px; }
+
+  /* 情報カード */
+  .m-info {
+    margin: 0 12px; padding: 20px 18px; overflow: visible;
+    background: rgba(30,40,46,0.40);
+    border: 1px solid rgba(255,255,255,0.26); border-radius: 14px;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  #modal-sheet .m-info, #modal-sheet .m-info * { text-shadow: 0 1px 4px rgba(0,0,0,0.20); }
+  .mi-head { display: block; margin-bottom: 26px; }
+  .mi-head-ttl { font-size: 21px; font-weight: var(--fw-bk); letter-spacing: -0.01em; line-height: 1.2; color: #fff; word-break: break-word; }
+  .mi-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 5px 0 12px; }
+  .mi-head-sub { flex: 1; min-width: 0; font-size: 10px; font-weight: var(--fw-bd); letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+  .mi-head-date { flex-shrink: 0; white-space: nowrap; font-size: 11px; font-weight: var(--fw-bd); letter-spacing: 0.1em; color: rgba(255,255,255,0.70); }
+  .mi-head-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mi-head-tools .mi-tool { font-size: 8px; height: 22px; padding: 0 6px; }
+  .m-info .mi-k, .m-info .mi-v, .m-info .mi-sec-k, .m-info .mi-sec-v,
+  .m-info .mi-tag, .m-info .mi-cap-label, .m-info .mi-cap-date, .m-info .mi-cap-text { color: #fff; }
+  .m-info .mi-divider { border-top: none; margin: 11px 0; }
+  .mi-role-line { background: rgba(255,255,255,0.25); margin-left: 4px; margin-right: 4px; }
+  .mi-role-line-fill, .mi-role-dot { background: #fff; }
+  .mi-role-dot { box-shadow: 0 0 0 3px rgba(255,255,255,0.20); }
+
+  /* 順番表示（PCと同じ流れ） */
+  #modal.on .mbar        { animation: d1Fade 0.35s var(--ease) 0.04s backwards; }
+  #modal.on .mslider     { animation: d1Up   0.50s var(--ease) 0.14s backwards; }
+  #modal.on .mthumb-item { animation: d1Up   0.36s var(--ease) calc(0.32s + var(--i, 0) * 0.035s) backwards; }
+  #modal.on .m-info      { animation: d1Up   0.50s var(--ease) 0.42s backwards; }
+  #modal.on .m-info > *  { animation: d1Up   0.42s var(--ease) 0.58s backwards; }
+  #modal.on .m-info > :nth-child(2), #modal.on .m-info > :nth-child(3) { animation-delay: 0.66s; }
+  #modal.on .m-info > :nth-child(4), #modal.on .m-info > :nth-child(5) { animation-delay: 0.74s; }
+  #modal.on .m-info > :nth-child(n+6) { animation-delay: 0.82s; }
+}
+
 </style>
 </head>
 <body>
