@@ -1293,6 +1293,18 @@ footer {
   #modal.on .m-info > :nth-child(n+6) { animation-delay: 0.82s; }
 }
 
+
+/* ══ モーダル スマホ補正：単一実績の余白／サムネ中央揃え ══ */
+@media (max-width: 900px) {
+  /* 単一実績：サムネ帯を非表示にせず、見えない余白として残す */
+  .mthumb-wrap.is-single { display: block; height: 14px; padding: 0; overflow: hidden; }
+  .mthumb-wrap.is-single > * { display: none; }
+
+  /* サムネ：収まるときは中央、あふれるときは左端から横スクロール */
+  .mthumb-item:first-child { margin-left: auto; }
+  .mthumb-item:last-child  { margin-right: auto; }
+}
+
 </style>
 </head>
 <body>
