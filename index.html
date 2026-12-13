@@ -1815,6 +1815,14 @@ function playAllThumbs() { document.querySelectorAll('video.thumb-vid').forEach(
 ['pointerdown','pointerup','touchend','click','keydown'].forEach(ev =>
   document.addEventListener(ev, playAllThumbs, { passive: true, capture: true }));
 document.addEventListener('visibilitychange', () => { if(!document.hidden) playAllThumbs(); });
+/* 初回表示（キャッシュなし）では読み込みの合図が来ないまま止まることがあるので、
+   ページ読み込み後もしばらく再生をかけ直す */
+window.addEventListener('load', playAllThumbs);
+[300, 1000, 2000, 4000, 7000].forEach(ms => setTimeout(playAllThumbs, ms));
+/* 画面に入ったときにも再生をかけ直す（画面外で止められた場合の復帰） */
+const thumbIO = ('IntersectionObserver' in window)
+  ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) playThumb(e.target); }), { threshold: 0.01 })
+  : null;
 
 function mkImg(src, alt) {
   if(/\.mp4$/i.test(src)) {
@@ -1824,8 +1832,10 @@ function mkImg(src, alt) {
     v.preload = 'auto'; v.disablePictureInPicture = true;
     v.setAttribute('disableremoteplayback','');
     v.className = 'thumb-vid';
-    v.addEventListener('canplay', () => playThumb(v));
+    ['loadedmetadata','loadeddata','canplay'].forEach(ev => v.addEventListener(ev, () => playThumb(v)));
     v.src = src;
+    if(thumbIO) thumbIO.observe(v);
+    requestAnimationFrame(() => playThumb(v)); /* DOM に入った直後にも再生をかける */
     return v;
   }
   const img = document.createElement('img');
