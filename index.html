@@ -277,8 +277,10 @@ video.thumb-vid::-webkit-media-controls-overlay-play-button { display: none !imp
   border-radius: clamp(8px,1.2vw,14px);
   border: 1px solid rgba(255,255,255,0.30);
   background: rgba(255,255,255,0.28);
-  backdrop-filter: blur(32px) saturate(1.8);
-  -webkit-backdrop-filter: blur(32px) saturate(1.8);
+  /* すりガラス（backdrop-filter）は外した：プロフィール動画と重なると
+     動画の下でチカチカするため。復活させる場合は下の2行を戻す
+     backdrop-filter: blur(32px) saturate(1.8);
+     -webkit-backdrop-filter: blur(32px) saturate(1.8); */
 }
 /* Central white gradient — the "soft glow cushion" */
 .prof-card::before {
