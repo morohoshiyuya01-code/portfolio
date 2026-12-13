@@ -222,11 +222,11 @@ nav button:hover, nav button.on { color: var(--text); }
   cursor: default; background: var(--dim);
   border-radius: clamp(4px, 0.6vw, 8px);
 }
-.cc img {
+.cc img, .cc video {
   width: 100%; height: 100%; object-fit: cover; display: block;
   transition: transform 0.7s var(--ease) 0.08s; /* hover-out: 遅延あり */
 }
-.cc:hover img {
+.cc:hover img, .cc:hover video {
   transform: scale(1.04);
   transition: transform 0.7s var(--ease); /* hover-in: 即反応 */
 }
@@ -427,13 +427,15 @@ footer {
   border: 1px solid rgba(255,255,255,0.38);
   border-radius: clamp(4px, 0.6vw, 8px);
 }
-.wi-img img {
+.wi-img img, .wi-img video {
   width: 100%; height: 100%; object-fit: cover; display: block;
   filter: brightness(0.84) saturate(0.92);
   transition: filter 0.55s var(--ease) 0.22s, transform 0.65s var(--ease) 0.06s; /* hover-out: 遅延あり */
 }
 .wi-cell:hover .wi-img img,
-.wi-cell.touch .wi-img img {
+.wi-cell:hover .wi-img video,
+.wi-cell.touch .wi-img img,
+.wi-cell.touch .wi-img video {
   filter: brightness(1.0) saturate(1.0); transform: scale(1.05);
   transition: filter 0.5s var(--ease), transform 0.6s var(--ease);
 }
@@ -1532,7 +1534,7 @@ const projects = [
     id:12, order:20, title:"PLATONIC PLANET", subtitle:"Exhibition",
     category:"Private", genre:"Experience", year:"2024.8",
     SCENE:"", role:"Plan - Creative - Display", roleRange:[0,3],
-    thumbSrc:"projects/EX/04.png", projectFolder:"projects/EX",
+    thumbSrc:"projects/05/04.png", projectFolder:"projects/05",
     mediaFiles: ["04.png"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1605,7 +1607,7 @@ const projects = [
     id:15, order:60, title:"RELEASE&REBOOT", subtitle:"TGS BOOTH REEL",
     category:"Corporate", genre:"Video", year:"2026.9",
     SCENE:"TokyoGameShow 2026", role:"Direction - Edit", roleRange:[1,2],
-    thumbSrc:"thumbnail/re07/rethum.png", gridPos:"10% center", projectFolder:"projects/07",
+    thumbSrc:"thumbnail/06/rethum.png", gridPos:"10% center", projectFolder:"projects/06",
     mediaFiles: ["TGS_01.mp4", "re02.png"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1623,7 +1625,7 @@ const projects = [
     id:13, order:65, title:"Degital Gacha", subtitle:"Content Tokyo",
     category:"Corporate", genre:"Experience", year:"2026.6",
     SCENE:"Content Tokyo 2026", role:"Direction", roleRange:[1,1],
-    thumbSrc:"thumbnail/13/reA.gif", gridPos:"", projectFolder:"projects/13",
+    thumbSrc:"thumbnail/07/reA.mp4", gridPos:"", projectFolder:"projects/07",
     mediaFiles: ["https://youtube.com/shorts/dood0gULalk?feature=share", "TOP.mp4", "01.jpg"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1642,7 +1644,7 @@ const projects = [
     id:4, order:13, title:"つながり", subtitle:"Opening Movie",
     category:"Private", genre:"Video", year:"2023.10",
     SCENE:"Rito 1st One-man Show", role:"Direction - Edit", roleRange:[1,2],
-    thumbSrc:"thumbnail/04/01.gif",
+    thumbSrc:"thumbnail/04/01.mp4",
     mediaFiles: ["https://youtu.be/I9W4Y9oJra8"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1679,7 +1681,7 @@ const projects = [
     id:6, order:100, title:"I wanna/maco marets", subtitle:"VJ",
     category:"Private", genre:"Video", year:"2022.9",
     SCENE:"", role:"Direction - Edit", roleRange:[1,2],
-    thumbSrc:"thumbnail/06/01.gif", projectFolder:"projects/06",
+    thumbSrc:"thumbnail/09/01.mp4", projectFolder:"projects/09",
     mediaFiles: ["01.jpg","02.png","https://youtu.be/4XXoc5AUay0?si=qVJoREDLWM9mnf3r"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1699,7 +1701,7 @@ const projects = [
     id:16, order:90, title:"YOU / EYE VDJ MASA feat.androp", subtitle:"MV",
     category:"Private", genre:"Video", year:"2026.6",
     SCENE:"", role:"illust Animation", roleRange:[2,2],
-    thumbSrc:"projects/16/16_01.png", projectFolder:"projects/16",
+    thumbSrc:"projects/08/16_01.png", projectFolder:"projects/08",
     mediaFiles: ["https://youtu.be/QyykV5NiTa4?si=jIN901modDnMfBTD"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1733,7 +1735,7 @@ const projects = [
     id:17, order:120, title:"PORTFOLIO SITE", subtitle:"EXTRA",
     category:"Private", genre:"Extra", year:"2025",
     SCENE:"", role:"Concept - Design - Build", roleRange:[0,3],
-    thumbSrc:"thumbnail/99/01.png", projectFolder:"projects/99",
+    thumbSrc:"thumbnail/10/01.png", projectFolder:"projects/10",
     mediaFiles: ["01.png", "02.png"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1750,7 +1752,7 @@ const projects = [
     id:19, order:140, title:"AI LogoVideo", subtitle:"ENTRANCE PROJECTION",
     category:"Corporate", genre:"Extra", year:"2026.11",
     SCENE:"Office Showcase", role:"Direction - Edit - Display", roleRange:[1,3],
-    thumbSrc:"thumbnail/08/EP01.png", projectFolder:"projects/19",
+    thumbSrc:"thumbnail/12/EP01.png", projectFolder:"projects/12",
     mediaFiles: ["https://youtu.be/dxlg0zo7x9E", "re02.jpeg"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1768,7 +1770,7 @@ const projects = [
     id:18, order:130, title:"AI OmnibusVideo", subtitle:"INSTALLATION",
     category:"Corporate", genre:"Extra", year:"2026.11",
     SCENE:"Office Showcase", role:"Plan - Direction - Edit - Display", roleRange:[0,3],
-    thumbSrc:"thumbnail/09/omni_00276.png", projectFolder:"projects/14",
+    thumbSrc:"thumbnail/11/omni_00276.png", projectFolder:"projects/11",
     mediaFiles: ["https://youtu.be/NGC9ZvyqWBA", "01.png", "02.png", "03.png", "preview01.mp4"],
     vimeoId:"", youtubeId:"",
     captions:[
@@ -1792,6 +1794,13 @@ function phSrc(w, h, label) {
   return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect width='${w}' height='${h}' fill='%23181D26'/><text x='50%25' y='52%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='11' fill='rgba(255,255,255,0.28)' letter-spacing='6'>${t}</text></svg>`;
 }
 function mkImg(src, alt) {
+  if(/\.mp4$/i.test(src)) {
+    const v = document.createElement('video');
+    v.muted = v.defaultMuted = v.loop = v.autoplay = v.playsInline = true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.src = src;
+    return v;
+  }
   const img = document.createElement('img');
   img.alt = alt||''; img.src = src;
   img.onerror = function(){ this.src = phSrc(800,450,alt||''); this.onerror=null; };
@@ -2098,7 +2107,7 @@ const rvIO = new IntersectionObserver(es => {
 function trigReveal() {
   document.querySelectorAll('.rv').forEach(el => {
     rvIO.observe(el);
-    if(el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('on');
+    const r = el.getBoundingClientRect(); if(r.height && r.top < window.innerHeight * 0.92) el.classList.add('on');
   });
 }
 /* ── ページ固有の細粒 reveal 設定（observe sweep より前に実行） ── */
@@ -2128,7 +2137,7 @@ function trigReveal() {
 
 /* 全 .rv を一括監視 & 即時ビューポート判定 */
 document.querySelectorAll('.rv').forEach(el => rvIO.observe(el));
-trigReveal(); /* DOM ready 時点で即発火（load 待ちしない） */
+requestAnimationFrame(() => requestAnimationFrame(trigReveal));
 window.addEventListener('load', trigReveal); /* 遅延リソース完了後も念のため再チェック */
 
 /* ════════════════════════════════════════════════
@@ -2919,7 +2928,7 @@ const SPEC_POWER     =  11;
   let W = 0, H = 0, offCanvas, offCtx, offImg, offW = 0, offH = 0;
   let palette = [BASE, BASE];
   let seed = 0, baseAngle = 0, evo = 0, rot = 0, lastT = null, acc = 0;
-  const STEP_MS = 1000 / 22; /* 内部再計算を約22fpsに間引いて負荷を抑える */
+  const STEP_MS = 1000 / 12; /* 内部再計算を約12fpsに間引いて負荷を抑える */
 
   /* ── 訪問ごとにアクセントカラー・流れの向きを再抽選（色そのものは既存パレットのまま） ── */
   function buildPalette() {
@@ -3097,7 +3106,7 @@ window._bgRebuild = () => {
   /* ── モーダル .m-scroll ── */
   document.addEventListener('scroll', e => {
     const el = e.target;
-    if(!el.classList.contains('m-scroll')) return;
+    if(!el.classList || !el.classList.contains('m-scroll')) return;
     el.classList.add('is-scrolling');
     clearTimeout(el._sbTimer);
     el._sbTimer = setTimeout(() => el.classList.remove('is-scrolling'), 800);
