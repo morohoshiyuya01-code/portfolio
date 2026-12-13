@@ -230,6 +230,12 @@ nav button:hover, nav button.on { color: var(--text); }
   transform: scale(1.04);
   transition: transform 0.7s var(--ease); /* hover-in: 即反応 */
 }
+/* サムネ動画：ブラウザ標準の再生ボタン・操作UIを出さない */
+video.thumb-vid { pointer-events: none; }
+video.thumb-vid::-webkit-media-controls,
+video.thumb-vid::-webkit-media-controls-panel,
+video.thumb-vid::-webkit-media-controls-start-playback-button,
+video.thumb-vid::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; }
 .cc-shad {
   position: absolute; inset: 0;
   background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 90%);
@@ -1231,7 +1237,7 @@ footer {
 @keyframes d1Up   { from { opacity: 0; transform: translateY(12px); } }
 @keyframes d1Side { from { opacity: 0; transform: translateX(20px); } }
 @media (prefers-reduced-motion: reduce) {
-  #modal.on #modal-sheet * { animation: none !important; }
+  #modal.on #modal-sheet *:not(.mthumb-item) { animation: none !important; }
 }
 
 /* ══════════════════════════════════════════════
@@ -1295,6 +1301,11 @@ footer {
   #modal.on .m-info > :nth-child(n+6) { animation-delay: 0.82s; }
 }
 
+/* ══ モーダル：待機カード（サムネ列）を右から左へ順番にスライドイン（PC・スマホ共通） ══
+   ページの下からのスライドイン（.rv：0.62s / 20px）に準じ、
+   小さなカードなので少し短めに。メイン画像の後に 1枚ずつ 0.06s ずらして入る */
+@keyframes mSlideL { from { opacity: 0; transform: translateX(20px); } }
+#modal.on .mthumb-item { animation: mSlideL 0.50s var(--ease) calc(0.32s + var(--i, 0) * 0.06s) backwards; }
 
 /* ══ モーダル スマホ補正：単一実績の余白／サムネ中央揃え ══ */
 @media (max-width: 900px) {
@@ -1793,11 +1804,27 @@ function phSrc(w, h, label) {
   const t = encodeURIComponent('Preparing...');
   return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><rect width='${w}' height='${h}' fill='%23181D26'/><text x='50%25' y='52%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='11' fill='rgba(255,255,255,0.28)' letter-spacing='6'>${t}</text></svg>`;
 }
+/* サムネ動画：ブラウザが自動再生を止めた場合に備えて再生をかけ直す
+   （端末の省電力・視差効果を減らす設定などで止まることがある） */
+function playThumb(v) {
+  if(!v.paused) return;
+  const p = v.play();
+  if(p && p.catch) p.catch(() => {});
+}
+function playAllThumbs() { document.querySelectorAll('video.thumb-vid').forEach(playThumb); }
+['pointerdown','pointerup','touchend','click','keydown'].forEach(ev =>
+  document.addEventListener(ev, playAllThumbs, { passive: true, capture: true }));
+document.addEventListener('visibilitychange', () => { if(!document.hidden) playAllThumbs(); });
+
 function mkImg(src, alt) {
   if(/\.mp4$/i.test(src)) {
     const v = document.createElement('video');
     v.muted = v.defaultMuted = v.loop = v.autoplay = v.playsInline = true;
     v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.preload = 'auto'; v.disablePictureInPicture = true;
+    v.setAttribute('disableremoteplayback','');
+    v.className = 'thumb-vid';
+    v.addEventListener('canplay', () => playThumb(v));
     v.src = src;
     return v;
   }
