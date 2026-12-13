@@ -305,7 +305,12 @@ video.thumb-vid::-webkit-media-controls-overlay-play-button { display: none !imp
   object-position: center 55%;  /* トリミング位置 */
   transform: scale(1.1);        /* ズーム倍率 */
   transform-origin: 55%; /* ズームの基点をトリミング位置に合わせる */
-}.prof-photo-ph  { width: 100%; height: 100%; display: block; }
+}
+/* プロフィール動画：枠は3:4のまま。人物の頭と足が切れないよう中央基準・ズームなし */
+.prof-photo video { width: 100%; height: 100%; object-fit: cover; display: block;
+  object-position: center center;
+}
+.prof-photo-ph  { width: 100%; height: 100%; display: block; }
 
 /* Text — profile section: explicit #fff */
 .prof-right {}
@@ -1508,6 +1513,8 @@ const REEL = {
 /* Profile data */
 const PROFILE_DATA = {
   photo : "projects/Profile_1.png",
+  video : "projects/Profile_1_3_5.mp4",
+  poster: "projects/Profile_1_3_5_poster.jpg",
   name  : "諸星 結也 / MOROHOSHI YUYA",
   role  : "Concept Designer — video, space",
   bio   : [
@@ -2061,13 +2068,21 @@ function buildVideoPlayer(container, src, thumbSrc, opts) {
     <ellipse cx="93" cy="82" rx="32" ry="38" fill="rgba(0,0,0,0.07)"/>
     <rect x="30" y="142" width="126" height="82" rx="8" fill="rgba(0,0,0,0.07)"/>
   </svg>`;
-  const img = new Image();
-  img.onload = () => {
-    wrap.innerHTML = '';
-img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;object-position:center 55%;transform:scale(1.1);transform-origin:center 55%;';
-     wrap.appendChild(img);
-  };
-  img.src = PROFILE_DATA.photo;
+  const v = document.createElement('video');
+  v.className = 'thumb-vid prof-vid';
+  v.muted = v.defaultMuted = v.loop = v.autoplay = v.playsInline = true;
+  v.setAttribute('muted',''); v.setAttribute('playsinline','');
+  v.preload = 'auto'; v.disablePictureInPicture = true;
+  v.setAttribute('disableremoteplayback','');
+  v.setAttribute('aria-label','諸星結也のプロフィールアニメーション');
+  v.poster = PROFILE_DATA.poster;
+  let shown = false;
+  const show = () => { if(shown) return; shown = true; wrap.innerHTML = ''; wrap.appendChild(v); playThumb(v); };
+  ['loadeddata','canplay'].forEach(ev => v.addEventListener(ev, () => { show(); playThumb(v); }));
+  /* 動画が読めない・自動再生されない環境でも静止画（poster）は出す */
+  const pimg = new Image(); pimg.onload = () => setTimeout(show, 1500); pimg.src = PROFILE_DATA.poster;
+  v.src = PROFILE_DATA.video;
+  if(thumbIO) thumbIO.observe(v);
   document.getElementById('prof-name-el').textContent = PROFILE_DATA.name;
   document.getElementById('prof-role-el').textContent = PROFILE_DATA.role;
   const items = document.getElementById('prof-items-el');
