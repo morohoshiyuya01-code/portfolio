@@ -2965,7 +2965,7 @@ const SPEC_POWER     =  11;
   let W = 0, H = 0, offCanvas, offCtx, offImg, offW = 0, offH = 0;
   let palette = [BASE, BASE];
   let seed = 0, baseAngle = 0, evo = 0, rot = 0, lastT = null, acc = 0;
-  const STEP_MS = 1000 / 12; /* 内部再計算を約12fpsに間引いて負荷を抑える */
+  const STEP_MS = 1000 / 16; /* 内部再計算を約16fpsに間引いて負荷を抑える */
 
   /* ── 訪問ごとにアクセントカラー・流れの向きを再抽選（色そのものは既存パレットのまま） ── */
   function buildPalette() {
